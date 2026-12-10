@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đang mở AnyDesk...</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;margin-top:18%;">
+  <p id="msg">Đang kết nối AnyDesk...</p>
+  <script>
+    const id = (new URLSearchParams(window.location.search).get('id') || '').replace(/\s+/g, '');
+    if (id) {
+      document.getElementById('msg').innerHTML = 'Đang mở AnyDesk ID: <b>' + id + '</b>...';
+      window.location.replace('anydesk:' + id);
+      setTimeout(function() { window.close(); }, 1500);
+    } else {
+      document.getElementById('msg').innerText = 'Thiếu tham số ?id= trên đường dẫn.';
+    }
+  </script>
+</body>
+</html>
